@@ -135,8 +135,8 @@
     .soc a:hover { opacity: 1; transform: translateY(-2px); }
     .soc svg { display: block; width: 100%; height: 100%; }
 
-    /* Supplied gym imagery sits directly on the warm paper canvas, without an added frame. */
-    .hero-athlete, .dashboard-demo, .dashboard-chart {
+    /* Product artwork sits directly on the warm paper canvas. */
+    .hero-athlete, .dashboard-chart {
       position: absolute;
       pointer-events: none;
     }
@@ -150,15 +150,151 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
     }
-    .dashboard-demo, .dashboard-chart {
+    .dashboard-chart {
       z-index: 1;
-      display: block;
-      max-width: none;
-      object-fit: contain;
-      filter: drop-shadow(0 22px 34px rgba(33, 23, 15, .14));
+      display: flex;
+      flex-direction: column;
+      gap: 5%;
+      overflow: hidden;
+      container-type: size;
+      padding: 2.4%;
+      border: 1px solid rgba(51, 35, 58, .12);
+      border-radius: 13px;
+      color: #211a25;
+      background: #fff;
+      box-shadow: 0 25px 65px rgba(48, 31, 47, .16), 0 3px 12px rgba(48, 31, 47, .07);
+      font-family: Inter, system-ui, sans-serif;
       opacity: 0;
     }
-    .dashboard-chart { object-fit: cover; object-position: right 20%; }
+    .mini-insight-header { display: flex; align-items: center; gap: .8em; }
+    .mini-insight-header small { color: #827a88; font-size: clamp(6px, .72cqw, 9px); }
+    .mini-insight-header strong { margin-left: auto; font-size: clamp(10px, 1.35cqw, 18px); letter-spacing: -.05em; }
+    .mini-insight-trend { padding: .35em .6em; border-radius: 99px; color: #168d64; background: #e8f7f1; font-size: clamp(6px, .72cqw, 9px); }
+    .mini-insight-bars { display: grid; flex: 1; grid-template-columns: repeat(8, minmax(0,1fr)); align-items: end; gap: 3%; padding: 0 3% 1%; border-bottom: 1px solid #eeeaf1; }
+    .mini-insight-bar { height: var(--bar-height); border-radius: 4px 4px 1px 1px; background: linear-gradient(180deg,#c445f2,#9819d0); transform: scaleY(0); transform-origin: bottom; }
+    .mini-insight-bar:nth-child(even) { background: linear-gradient(180deg,#ddb2ee,#bd5ae4); }
+    .mini-insight-bar:nth-child(4n) { background: linear-gradient(180deg,#52c79a,#1b986d); }
+    .dashboard-chart.is-playing .mini-insight-bar { animation: demo-bar-in .75s cubic-bezier(.18,.74,.24,1) both; animation-delay: var(--bar-delay, 150ms); }
+    .dashboard-chart.is-ready .mini-insight-bar { transform: scaleY(1); }
+    .mini-insight-footer { display: flex; justify-content: space-between; color: #827a88; font-size: clamp(6px, .7cqw, 9px); }
+    .dashboard-demo {
+      --demo-ink: #211a25;
+      --demo-muted: #827a88;
+      --demo-line: #eeeaf1;
+      --demo-purple: #a51ee5;
+      --demo-green: #168d64;
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      container-type: size;
+      border: 1px solid rgba(51, 35, 58, .12);
+      border-radius: 14px;
+      color: var(--demo-ink);
+      background: #fff;
+      box-shadow: 0 28px 74px rgba(48, 31, 47, .19), 0 3px 12px rgba(48, 31, 47, .08);
+      font-family: Inter, system-ui, sans-serif;
+      font-size: clamp(7px, .72vw, 10px);
+      opacity: 0;
+      pointer-events: auto;
+    }
+    .demo-topbar {
+      display: flex;
+      flex: 0 0 11%;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+      padding: 0 2.2%;
+      border-bottom: 1px solid var(--demo-line);
+      background: rgba(255,255,255,.94);
+    }
+    .demo-brand { display: flex; align-items: center; gap: .3em; font-size: 1.2em; font-weight: 750; letter-spacing: -.06em; }
+    .demo-brand-mark { color: var(--brand-purple); font-size: 1.55em; font-weight: 600; line-height: .7; }
+    .demo-topnav { display: flex; align-items: center; gap: 1.5em; color: #6d6572; font-size: .78em; }
+    .demo-topnav span { white-space: nowrap; }
+    .demo-topnav .is-active { color: var(--demo-ink); font-weight: 700; }
+    .demo-online { color: var(--demo-muted); font-size: .68em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .demo-online::before { display: inline-block; width: .65em; aspect-ratio: 1; margin-right: .7em; border-radius: 50%; background: #36c58c; box-shadow: 0 0 0 .35em #e9f8f2; content: ""; }
+    .demo-workspace { display: flex; flex: 1; min-height: 0; }
+    .demo-sidebar {
+      display: flex;
+      flex: 0 0 16%;
+      flex-direction: column;
+      gap: 1.1em;
+      padding: 1.7em 1.3em;
+      border-right: 1px solid var(--demo-line);
+      background: #fcfbfd;
+    }
+    .demo-eyebrow { color: var(--demo-muted); font-size: .68em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .demo-gym-name { font-size: .9em; font-weight: 700; line-height: 1.4; }
+    .demo-side-links { display: grid; gap: .75em; margin-top: .6em; color: #716978; font-size: .78em; }
+    .demo-side-links span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .demo-side-links .is-current { color: var(--demo-purple); font-weight: 700; }
+    .demo-side-capacity { margin-top: auto; padding-top: 1em; border-top: 1px solid var(--demo-line); color: var(--demo-muted); font-size: .72em; }
+    .demo-side-capacity strong { display: block; margin-top: .35em; color: var(--demo-green); font-size: 1.45em; }
+    .demo-main { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 1.2%; padding: 1.4% 1.6%; }
+    .demo-toolbar { display: flex; flex: 0 0 7%; align-items: center; justify-content: space-between; min-height: 20px; }
+    .demo-toolbar strong { font-size: 1.05em; letter-spacing: -.035em; }
+    .demo-sample { margin-left: .5em; color: var(--demo-muted); font-size: .72em; font-weight: 450; }
+    .demo-range { display: inline-flex; gap: .2em; padding: .22em; border: 1px solid var(--demo-line); border-radius: 6px; background: #fbfafc; }
+    .demo-range button { border: 0; border-radius: 4px; padding: .38em .68em; color: #766e7c; background: transparent; font: inherit; font-size: .72em; cursor: pointer; transition: color .18s ease, background-color .18s ease; }
+    .demo-range button[aria-pressed="true"] { color: #fff; background: var(--demo-purple); box-shadow: 0 2px 6px rgba(165,30,229,.2); }
+    .demo-range button:focus-visible, .demo-search:focus-visible { outline: 2px solid var(--demo-purple); outline-offset: 2px; }
+    .demo-metrics { display: grid; flex: 0 0 19%; min-height: 42px; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .65em; }
+    .demo-card { min-width: 0; border: 1px solid var(--demo-line); border-radius: 7px; background: #fff; transition: box-shadow .22s ease, transform .22s ease; }
+    .dashboard-demo.is-ready .demo-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(59, 36, 67, .08); }
+    .demo-metric { display: flex; flex-direction: column; justify-content: center; gap: .24em; padding: .7em .8em; }
+    .demo-metric-label { overflow: hidden; color: var(--demo-muted); font-size: .72em; text-overflow: ellipsis; white-space: nowrap; }
+    .demo-metric strong { overflow: hidden; font-size: 1.5em; font-weight: 720; letter-spacing: -.055em; text-overflow: ellipsis; white-space: nowrap; }
+    .demo-metric-note { color: var(--demo-green); font-size: .67em; white-space: nowrap; }
+    .demo-panels { display: grid; flex: 0 0 39%; min-height: 88px; grid-template-columns: 1.7fr 1fr; gap: .7em; }
+    .demo-chart-card, .demo-trainer-card { display: flex; min-width: 0; flex-direction: column; padding: .85em 1em; }
+    .demo-panel-head { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+    .demo-panel-head strong { font-size: .85em; font-weight: 700; }
+    .demo-chart-caption { color: var(--demo-muted); font-size: .65em; }
+    .demo-chart { display: block; width: 100%; min-height: 0; flex: 1; overflow: visible; margin-top: .4em; }
+    .demo-chart-baseline { stroke: #eeeaf1; stroke-width: 1; }
+    .demo-bar { fill: #ead4f5; transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; }
+    .demo-bar:nth-of-type(3n) { fill: #d5a0ef; }
+    .demo-bar.is-highlight { fill: var(--demo-purple); }
+    .demo-chart-label { fill: #8d8593; font-family: Inter, sans-serif; font-size: 8px; }
+    .demo-trainer-card { gap: .6em; }
+    .demo-trainer { display: flex; align-items: center; gap: .7em; margin-top: auto; }
+    .demo-avatar { display: grid; flex: 0 0 2.5em; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg,#ba45e8,#7713b9); font-size: .9em; font-weight: 700; }
+    .demo-trainer strong, .demo-trainer small { display: block; }
+    .demo-trainer strong { font-size: .8em; }
+    .demo-trainer small { margin-top: .3em; color: var(--demo-muted); font-size: .68em; }
+    .demo-trainer-score { margin-left: auto; color: var(--demo-green); font-size: .7em; font-weight: 700; }
+    .demo-members { display: flex; flex: 1 1 auto; min-height: 72px; flex-direction: column; overflow: hidden; padding: .6em .9em; }
+    .demo-members-head { display: flex; align-items: center; justify-content: space-between; gap: .6em; padding-bottom: .45em; }
+    .demo-members-head strong { font-size: .8em; }
+    .demo-search { width: 32%; min-width: 75px; border: 1px solid var(--demo-line); border-radius: 5px; padding: .4em .65em; color: var(--demo-ink); background: #fff; font: inherit; font-size: .68em; }
+    .demo-member-row { display: grid; min-height: 0; flex: 1; grid-template-columns: 1.5fr 1fr .75fr .65fr; align-items: center; gap: .5em; border-top: 1px solid #f1eef3; font-size: .67em; }
+    .demo-member-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .demo-member-row .demo-member-name { font-weight: 650; }
+    .demo-member-row .demo-status { color: var(--demo-green); }
+    .demo-reveal { opacity: 0; transform: translateY(10px) scale(.985); }
+    .dashboard-demo.is-playing .demo-reveal { animation: demo-part-in .62s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--stagger-delay, 0ms); }
+    .dashboard-demo.is-ready .demo-reveal { opacity: 1; transform: none; }
+    .dashboard-demo.is-playing .demo-bar { animation: demo-bar-in .72s cubic-bezier(.18,.74,.24,1) both; animation-delay: var(--bar-delay, 240ms); }
+    .dashboard-demo.is-ready .demo-bar { transform: scaleY(1); }
+    @keyframes demo-part-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes demo-bar-in { 0% { opacity: .25; transform: scaleY(0); } 100% { opacity: 1; transform: scaleY(1); } }
+    @container (max-width: 370px) {
+      .demo-topbar { flex-basis: 13%; min-height: 23px; padding: 0 3%; }
+      .demo-topnav { gap: 1em; font-size: .7em; }
+      .demo-topnav span:not(.is-active) { display: none; }
+      .demo-sample { display: none; }
+      .demo-sidebar, .demo-trainer-card, .demo-members { display: none; }
+      .demo-main { gap: 1.6%; padding: 2% 2.5%; }
+      .demo-toolbar { flex-basis: 9%; }
+      .demo-metrics { flex-basis: 23%; gap: .4em; }
+      .demo-metric { padding: .45em; }
+      .demo-panels { flex: 1; min-height: 70px; grid-template-columns: 1fr; }
+      .demo-chart-card { padding: .65em .8em; }
+      .demo-chart { margin-top: .15em; }
+    }
     .closing-model {
       position: absolute;
       z-index: 1;
@@ -282,7 +418,7 @@
     .intro-hide { opacity: 0; }
     html.ready .intro-hide { opacity: 1; }
     .concept-copy p + p { margin-top: 30px; }
-    .concept-word { z-index: 2; }
+    .concept-word { z-index: 1; }
     .exploded-copy { z-index: 5; }
     .specs-label, .spec { z-index: 5; }
     .reduced-motion #track { will-change: auto; }
@@ -328,7 +464,63 @@
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink)"/><path fill="var(--bg)" d="M11.8 18v-6.6H14l.33-2.58H11.8V7.17c0-.75.21-1.26 1.28-1.26h1.37V3.6c-.24-.03-1.07-.1-2.04-.1-2.02 0-3.4 1.23-3.4 3.49v1.95H6.73v2.58h2.28V18Z"/></svg></a>
           </div>
         </div>
-        <img class="dashboard-demo" src="assets/togym-dashboard-overview.png" alt="Example +togym gym management dashboard showing revenue, members, check-ins, trainers, and member records">
+        <div class="dashboard-demo" role="region" aria-label="Interactive +togym dashboard preview" data-range="week">
+          <div class="demo-topbar demo-reveal" style="--stagger-delay:0ms">
+            <div class="demo-brand"><span class="demo-brand-mark">+</span>togym</div>
+            <div class="demo-topnav"><span class="is-active">Overview</span><span>Members</span><span>Check-in</span><span>Billing</span><span>Reports</span></div>
+            <span class="demo-online">Workspace</span>
+          </div>
+          <div class="demo-workspace">
+            <aside class="demo-sidebar demo-reveal" style="--stagger-delay:90ms" aria-label="Dashboard sections">
+              <span class="demo-eyebrow">Gym overview</span>
+              <span class="demo-gym-name">Mysuru Gym Fitness</span>
+              <div class="demo-side-links"><span class="is-current">Overview</span><span>Members</span><span>Check-ins</span><span>Billing &amp; dues</span><span>Trainers</span></div>
+              <div class="demo-side-capacity">Floor capacity<strong>85% available</strong></div>
+            </aside>
+            <div class="demo-main">
+              <div class="demo-toolbar demo-reveal" style="--stagger-delay:180ms">
+                <div><strong>Good morning</strong><span class="demo-sample">Example workspace · sample data</span></div>
+                <div class="demo-range" role="group" aria-label="Dashboard reporting period">
+                  <button type="button" data-demo-range="week" aria-pressed="true">7 days</button>
+                  <button type="button" data-demo-range="month" aria-pressed="false">Month</button>
+                </div>
+              </div>
+              <div class="demo-metrics">
+                <article class="demo-card demo-metric demo-reveal" style="--stagger-delay:270ms"><span class="demo-metric-label">Revenue</span><strong data-demo-key="revenue" data-demo-kind="currency">₹0</strong><span class="demo-metric-note">↑ 12% this period</span></article>
+                <article class="demo-card demo-metric demo-reveal" style="--stagger-delay:360ms"><span class="demo-metric-label">Members</span><strong data-demo-key="members">0</strong><span class="demo-metric-note">↑ 8% active</span></article>
+                <article class="demo-card demo-metric demo-reveal" style="--stagger-delay:450ms"><span class="demo-metric-label">Check-ins</span><strong data-demo-key="visits">0</strong><span class="demo-metric-note" data-demo-visits-note>↑ 15% today</span></article>
+                <article class="demo-card demo-metric demo-reveal" style="--stagger-delay:540ms"><span class="demo-metric-label">Trainers</span><strong data-demo-key="trainers">0</strong><span class="demo-metric-note">All schedules set</span></article>
+              </div>
+              <div class="demo-panels">
+                <article class="demo-card demo-chart-card demo-reveal" style="--stagger-delay:630ms">
+                  <div class="demo-panel-head"><strong>Revenue analytics</strong><span class="demo-chart-caption" data-demo-chart-caption>Collections · last 7 days</span></div>
+                  <svg class="demo-chart" viewBox="0 0 285 82" role="img" aria-label="Revenue bars across the selected reporting period">
+                    <path class="demo-chart-baseline" d="M4 67.5H281" fill="none"></path>
+                    <rect class="demo-bar is-highlight" data-week="28" data-month="37" x="18" y="67" width="19" height="0" rx="4" style="--bar-delay:240ms"></rect>
+                    <rect class="demo-bar" data-week="40" data-month="46" x="57" y="67" width="19" height="0" rx="4" style="--bar-delay:305ms"></rect>
+                    <rect class="demo-bar" data-week="35" data-month="42" x="96" y="67" width="19" height="0" rx="4" style="--bar-delay:370ms"></rect>
+                    <rect class="demo-bar" data-week="51" data-month="49" x="135" y="67" width="19" height="0" rx="4" style="--bar-delay:435ms"></rect>
+                    <rect class="demo-bar" data-week="45" data-month="57" x="174" y="67" width="19" height="0" rx="4" style="--bar-delay:500ms"></rect>
+                    <rect class="demo-bar" data-week="61" data-month="54" x="213" y="67" width="19" height="0" rx="4" style="--bar-delay:565ms"></rect>
+                    <rect class="demo-bar" data-week="55" data-month="66" x="252" y="67" width="19" height="0" rx="4" style="--bar-delay:630ms"></rect>
+                    <g class="demo-chart-label" text-anchor="middle"><text x="27" y="79">M</text><text x="66" y="79">T</text><text x="105" y="79">W</text><text x="144" y="79">T</text><text x="183" y="79">F</text><text x="222" y="79">S</text><text x="261" y="79">S</text></g>
+                  </svg>
+                </article>
+                <article class="demo-card demo-trainer-card demo-reveal" style="--stagger-delay:720ms">
+                  <div class="demo-panel-head"><strong>Trainer spotlight</strong><span class="demo-chart-caption" data-demo-trainer-period>This week</span></div>
+                  <div class="demo-trainer"><span class="demo-avatar" aria-hidden="true">KB</span><div><strong>Karthik Bhat</strong><small>Personal trainer</small></div><span class="demo-trainer-score">24 clients</span></div>
+                  <span class="demo-chart-caption">Sessions completed <strong data-demo-key="sessions">0</strong></span>
+                </article>
+              </div>
+              <div class="demo-card demo-members demo-reveal" style="--stagger-delay:810ms">
+                <div class="demo-members-head"><strong>Members to follow up</strong><input class="demo-search" type="search" data-demo-search aria-label="Search example members" placeholder="Search members"></div>
+                <div class="demo-member-row" data-demo-member="Praveen Kumar"><span class="demo-member-name">Praveen Kumar</span><span>3 month plan</span><span class="demo-status">Active</span><span>₹0 due</span></div>
+                <div class="demo-member-row" data-demo-member="Sneha Rao"><span class="demo-member-name">Sneha Rao</span><span>Monthly plan</span><span class="demo-status">Renewal</span><span>₹1,800</span></div>
+                <div class="demo-member-row" data-demo-member="Arjun Reddy"><span class="demo-member-name">Arjun Reddy</span><span>3 month plan</span><span class="demo-status">Active</span><span>₹0 due</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="copy concept-copy">
           <p>One connected workspace brings the daily details of your gym into view, from membership activity and front-desk check-ins to payments and classes.</p>
           <p>See trainer assignments, capacity, pending dues, and revenue alongside member records, so your team can spot what needs attention and keep the floor moving.</p>
@@ -359,7 +551,13 @@
           <div class="spec">Trainer workspace<br>Assignments and clients</div>
           <div class="spec">Business reports<br>Revenue and expenses</div>
         </div>
-        <img class="dashboard-chart" src="assets/togym-dashboard-overview.png" alt="" aria-hidden="true">
+        <div class="dashboard-chart" role="img" aria-label="Illustrative revenue analytics chart for an example gym workspace">
+          <div class="mini-insight-header"><small>Revenue analytics · example workspace</small><span class="mini-insight-trend">↑ 12%</span><strong>₹1,28,500</strong></div>
+          <div class="mini-insight-bars" aria-hidden="true">
+            <i class="mini-insight-bar" style="--bar-height:38%;--bar-delay:150ms"></i><i class="mini-insight-bar" style="--bar-height:52%;--bar-delay:225ms"></i><i class="mini-insight-bar" style="--bar-height:46%;--bar-delay:300ms"></i><i class="mini-insight-bar" style="--bar-height:72%;--bar-delay:375ms"></i><i class="mini-insight-bar" style="--bar-height:60%;--bar-delay:450ms"></i><i class="mini-insight-bar" style="--bar-height:86%;--bar-delay:525ms"></i><i class="mini-insight-bar" style="--bar-height:69%;--bar-delay:600ms"></i><i class="mini-insight-bar" style="--bar-height:96%;--bar-delay:675ms"></i>
+          </div>
+          <div class="mini-insight-footer"><span>Collections by day</span><span>Mon&nbsp; — &nbsp;Sun</span></div>
+        </div>
       </section>
 
       <section class="section preorder" id="s3" aria-label="Request a +togym walkthrough">
@@ -394,7 +592,7 @@
       const athleteAspect = 601 / 971;
       const landscape = {
         hero: { visual: [1068,810,480], word: [48,424,692], price: [58,505,28], copy: [190,508,330,17,26], button: [190,662,178,48,18] },
-        concept: { preview: [455,576,550], copy: [822,199,372,17,27], word: [36,756,1022] },
+        concept: { preview: [455,576,620], copy: [822,199,372,17,27], word: [36,756,1022] },
         exploded: { copy: [133,175,420,18,27], button: [133,355,182,48,18], label: [55,540,18], chart: [997,690,510,218], specs: [[147,540,170,16,24],[333,540,170,16,24],[538,540,170,16,24],[147,652,170,16,24],[333,652,170,16,24],[538,652,170,16,24]] },
         preorder: { head: [108,128,46], button: [109,222,172,48,18], model: [1120,650,460,460], word: [44,700,1024] }
       };
@@ -605,6 +803,74 @@
           { delay: delay, duration: duration, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
         );
       }
+      const dashboard = document.querySelector(".dashboard-demo");
+      const dashboardPeriods = {
+        week: { revenue: 128500, members: 248, visits: 312, trainers: 8, sessions: 36 },
+        month: { revenue: 482000, members: 248, visits: 1248, trainers: 8, sessions: 148 }
+      };
+      function formatDashboardValue(value, kind) {
+        const formatted = new Intl.NumberFormat("en-IN").format(Math.round(value));
+        return kind === "currency" ? "₹" + formatted : formatted;
+      }
+      function animateDashboardValue(el, target, duration) {
+        if (el._countFrame) cancelAnimationFrame(el._countFrame);
+        const from = Number(el.dataset.displayValue || 0);
+        const began = performance.now();
+        function tick(now) {
+          const progress = Math.min(1, (now - began) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = from + (target - from) * eased;
+          el.textContent = formatDashboardValue(value, el.dataset.demoKind);
+          el.dataset.displayValue = String(value);
+          if (progress < 1) el._countFrame = requestAnimationFrame(tick);
+          else el._countFrame = 0;
+        }
+        el._countFrame = requestAnimationFrame(tick);
+      }
+      function setDashboardPeriod(period, animateMetrics) {
+        if (!dashboard || !dashboardPeriods[period]) return;
+        dashboard.dataset.range = period;
+        dashboard.querySelectorAll("[data-demo-range]").forEach(button => {
+          button.setAttribute("aria-pressed", String(button.dataset.demoRange === period));
+        });
+        const labels = period === "month" ? ["1", "5", "10", "15", "20", "25", "30"] : ["M", "T", "W", "T", "F", "S", "S"];
+        dashboard.querySelectorAll(".demo-chart-label text").forEach((label, index) => { label.textContent = labels[index]; });
+        const caption = dashboard.querySelector("[data-demo-chart-caption]");
+        caption.textContent = period === "month" ? "Collections · this month" : "Collections · last 7 days";
+        dashboard.querySelector("[data-demo-visits-note]").textContent = period === "month" ? "↑ 15% this period" : "↑ 15% today";
+        dashboard.querySelector("[data-demo-trainer-period]").textContent = period === "month" ? "This month" : "This week";
+        dashboard.querySelectorAll(".demo-bar").forEach(bar => {
+          const height = Number(bar.dataset[period]) || 1;
+          const previousHeight = Number(bar.getAttribute("height")) || 1;
+          bar.setAttribute("height", height);
+          bar.setAttribute("y", 67 - height);
+          if (animateMetrics && dashboard.classList.contains("is-ready")) {
+            bar.animate(
+              [{ transform: "scaleY(" + (previousHeight / height) + ")" }, { transform: "scaleY(1)" }],
+              { duration: 520, easing: "cubic-bezier(.2,.7,.3,1)" }
+            );
+          }
+        });
+        Object.entries(dashboardPeriods[period]).forEach(([key, value]) => {
+          const metric = dashboard.querySelector('[data-demo-key="' + key + '"]');
+          if (!metric) return;
+          if (animateMetrics) animateDashboardValue(metric, value, 780);
+          else {
+            metric.textContent = formatDashboardValue(value, metric.dataset.demoKind);
+            metric.dataset.displayValue = String(value);
+          }
+        });
+      }
+      dashboard.querySelectorAll("[data-demo-range]").forEach(button => {
+        button.addEventListener("click", () => setDashboardPeriod(button.dataset.demoRange, !reduced));
+      });
+      const memberSearch = dashboard.querySelector("[data-demo-search]");
+      memberSearch.addEventListener("input", () => {
+        const query = memberSearch.value.trim().toLocaleLowerCase();
+        dashboard.querySelectorAll("[data-demo-member]").forEach(row => {
+          row.hidden = !row.dataset.demoMember.toLocaleLowerCase().includes(query);
+        });
+      });
       function transitionWords(source, target, dir) {
         const leaving = dir > 0 ? "up" : "down";
         const entering = dir > 0 ? "down" : "up";
@@ -624,15 +890,25 @@
         });
       }
       function enterSection(target, dir) {
-        if (dir > 0 && target === 1) {
+        if (target === 1) {
           const record = words.platform;
           if (record) moveGiant(record.el, .1 * H, 0, 900, 2400);
-          const demo = document.querySelector(".dashboard-demo");
-          if (reduced) demo.style.opacity = "1";
-          else demo.animate(
-            [{ opacity: 0, transform: "translateY(" + (16 * S) + "px)" }, { opacity: 1, transform: "translateY(0)" }],
-            { delay: 500, duration: 750, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
-          );
+          dashboard.classList.remove("is-playing", "is-ready");
+          dashboard.style.opacity = "1";
+          setDashboardPeriod(dashboard.dataset.range || "week", !reduced);
+          if (reduced) dashboard.classList.add("is-ready");
+          else {
+            dashboard.getAnimations().forEach(animation => animation.cancel());
+            dashboard.animate(
+              [{ opacity: 0, transform: "translateY(" + (16 * S) + "px) scale(.985)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
+              { delay: 180, duration: 720, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+            );
+            dashboard.classList.add("is-playing");
+            setTimeout(() => {
+              dashboard.classList.remove("is-playing");
+              dashboard.classList.add("is-ready");
+            }, 1600);
+          }
         } else if (dir > 0 && target === 2) {
           const specs = Array.from(document.querySelectorAll(".spec"));
           if (!reduced) specs.forEach((el, i) => {
@@ -642,11 +918,21 @@
             );
           });
           const chart = document.querySelector(".dashboard-chart");
-          if (reduced) chart.style.opacity = "1";
-          else chart.animate(
-            [{ opacity: 0, transform: "translateY(" + (12 * S) + "px)" }, { opacity: 1, transform: "translateY(0)" }],
-            { delay: 850, duration: 700, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
-          );
+          chart.classList.remove("is-playing", "is-ready");
+          if (reduced) {
+            chart.style.opacity = "1";
+            chart.classList.add("is-ready");
+          } else {
+            chart.animate(
+              [{ opacity: 0, transform: "translateY(" + (12 * S) + "px) scale(.97)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
+              { delay: 850, duration: 700, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+            );
+            chart.classList.add("is-playing");
+            setTimeout(() => {
+              chart.classList.remove("is-playing");
+              chart.classList.add("is-ready");
+            }, 1550);
+          }
         } else if (dir > 0 && target === 3) {
           const tick = document.getElementById("tick");
           const model = document.querySelector(".closing-model");
