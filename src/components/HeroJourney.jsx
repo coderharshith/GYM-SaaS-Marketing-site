@@ -16,6 +16,7 @@ export default function HeroJourney() {
   const dashboardRef = useRef(null);
   const modelRef = useRef(null);
   const ropeRef = useRef(null);
+  const trolleyRef = useRef(null);
   const endLockupRef = useRef(null);
   const scrollProgress = useRef(0);
   const [step, setStep] = useState(0);
@@ -53,23 +54,25 @@ export default function HeroJourney() {
 
       timeline.to(driver, { beat: storyBeats.length, duration: storyBeats.length, ease: 'none' }, 0);
       timeline.fromTo(athleteRef.current,
-        { autoAlpha: 1, y: 30, x: '3vw', scale: 0.92 },
+        { autoAlpha: 1, y: 30, x: '2vw', scale: 0.92 },
         { autoAlpha: 1, y: 0, x: 0, scale: 1, duration: 2.4, ease: 'power3.out' }, 0,
       );
-      timeline.to(athleteRef.current, { x: '-5vw', y: '-1vh', scale: 1.035, duration: 6.2, ease: 'none' }, 2.4);
-      timeline.to(athleteRef.current, { x: '-13vw', y: '1vh', scale: 0.95, rotation: -2.2, duration: 5.3, ease: 'none' }, 8.6);
-      timeline.to(athleteRef.current, { x: '-18vw', y: '5vh', scale: 0.8, rotation: 1.2, autoAlpha: 0.18, duration: 2.7, ease: 'none' }, 13.9);
+      timeline.to(athleteRef.current, { x: '-2vw', y: '-1vh', scale: 1.05, duration: 5.1, ease: 'none' }, 2.4);
+      timeline.to(athleteRef.current, { x: '-4vw', y: '2vh', scale: 1.1, rotation: -2.2, duration: 4.7, ease: 'none' }, 7.5);
+      timeline.to(athleteRef.current, { xPercent: () => window.innerWidth < 760 ? -43 : -88, y: '5vh', scale: 0.78, rotation: 1.2, autoAlpha: 0.88, duration: 3.2, ease: 'power1.inOut' }, 9.2);
+      timeline.to(athleteRef.current, { xPercent: 0, y: 0, scale: 1.08, rotation: 0, autoAlpha: 0.95, duration: 1.8, ease: 'power2.out' }, 14.5);
 
       timeline.fromTo(ropeRef.current,
         { strokeDasharray: 1500, strokeDashoffset: 1500, autoAlpha: 0 },
-        { strokeDashoffset: 0, autoAlpha: 0.92, duration: 8.4, ease: 'none' }, 1.2,
+        { strokeDashoffset: 0, autoAlpha: 0.92, duration: 8.1, ease: 'none' }, 1.2,
       );
+      timeline.to(ropeRef.current, { autoAlpha: 0.1, duration: 1.1, ease: 'power2.out' }, 10.1);
       timeline.fromTo(modelRef.current,
         { autoAlpha: 0, y: 55, scale: 0.7, rotation: -0.24 },
-        { autoAlpha: 0.92, y: 0, scale: 1, rotation: 0, duration: 2.6, ease: 'power3.out' }, 3.2,
+        { autoAlpha: 0.56, y: 0, scale: 1, rotation: 0, duration: 2.1, ease: 'power3.out' }, 0.4,
       );
-      timeline.to(modelRef.current, { scale: 1.12, rotation: 0.14, duration: 7.4, ease: 'none' }, 5.8);
-      timeline.to(modelRef.current, { autoAlpha: 0.42, y: 24, scale: 0.84, duration: 2.8, ease: 'none' }, 13.2);
+      timeline.to(modelRef.current, { scale: 1.07, rotation: 0.14, duration: 2.2, ease: 'none' }, 2.5);
+      timeline.to(modelRef.current, { autoAlpha: 0, y: 24, scale: 0.72, duration: 1.1, ease: 'power2.in' }, 4.7);
 
       timeline.fromTo(dashboardRef.current,
         { autoAlpha: 0, xPercent: 105, scale: 0.88, rotationY: -9 },
@@ -77,6 +80,11 @@ export default function HeroJourney() {
       );
       timeline.to(dashboardRef.current, { xPercent: -5, scale: 1.025, duration: 2.7, ease: 'none' }, 13);
       timeline.to(dashboardRef.current, { autoAlpha: 0, xPercent: -16, y: -34, scale: 0.94, duration: 1.5, ease: 'power2.in' }, 14.6);
+      timeline.fromTo(trolleyRef.current,
+        { autoAlpha: 0, y: -18, scaleX: 0.82 },
+        { autoAlpha: 1, y: 0, scaleX: 1, duration: 1.6, ease: 'power2.out' }, 10.1,
+      );
+      timeline.to(trolleyRef.current, { autoAlpha: 0, y: 12, duration: 1.1, ease: 'power2.in' }, 14.8);
       timeline.fromTo(endLockupRef.current,
         { autoAlpha: 0, scale: 0.82, y: 24 },
         { autoAlpha: 1, scale: 1, y: 0, duration: 1.5, ease: 'power3.out' }, 14.5,
@@ -110,12 +118,13 @@ export default function HeroJourney() {
 
   return (
     <section className="cinematic-journey" id="home" ref={rootRef} aria-label="Scroll through the +togym story">
-      <div className={`journey-stage ${step >= 10 ? 'journey-app-arrived' : ''} ${step === 15 ? 'journey-finale' : ''}`} ref={stageRef}>
+      <div className={`journey-stage ${step >= 10 ? 'journey-app-arrived' : ''} ${step === 15 ? 'journey-finale' : ''}`} data-step={step} ref={stageRef}>
         <div className="journey-ambient journey-ambient-one" />
         <div className="journey-ambient journey-ambient-two" />
         <div className="journey-grid" aria-hidden="true" />
+        <div className="scene-label" aria-live="polite" aria-atomic="true">SCREEN {String(step + 1).padStart(2, '0')}/{String(storyBeats.length).padStart(2, '0')}</div>
         <div className="journey-copy">
-          <div className="story-copy-live" key={step}>
+          <div className="story-copy-live" key={step} aria-hidden={step === 15} inert={step === 15}>
             <span className="story-eyebrow"><i />{activeBeat.eyebrow}</span>
             <h1>{activeBeat.heading[0]}<br /><em>{activeBeat.heading[1]}</em></h1>
             <p>{activeBeat.body}</p>
@@ -137,7 +146,8 @@ export default function HeroJourney() {
           <div className="visual-ring visual-ring-one" />
           <div className="visual-ring visual-ring-two" />
           <svg className="pull-trail" viewBox="0 0 1000 760" preserveAspectRatio="none" aria-hidden="true">
-            <path ref={ropeRef} d="M 240 500 C 400 395 485 565 590 470 C 690 380 778 475 962 358" />
+            <path className="rope-shadow" d="M 470 492 C 580 470 645 526 740 505 C 840 483 900 475 1000 458" />
+            <path ref={ropeRef} d="M 470 492 C 580 470 645 526 740 505 C 840 483 900 475 1000 458" />
           </svg>
           <div className="journey-athlete" ref={athleteRef}>
             <img src={athleteImage} alt="" onLoad={() => ScrollTrigger.refresh()} />
@@ -149,15 +159,18 @@ export default function HeroJourney() {
           <div className="journey-dashboard" ref={dashboardRef}>
             <DashboardPreview active={step >= 10 && step < 15} variant="hero" />
           </div>
+          <div className="dashboard-trolley" ref={trolleyRef} aria-hidden="true">
+            <span className="trolley-deck" /><span className="trolley-wheel trolley-wheel-one" /><span className="trolley-wheel trolley-wheel-two" />
+          </div>
           <div className="journey-end-lockup" ref={endLockupRef} aria-hidden={step !== 15} inert={step !== 15}>
-            <div className="journey-end-brand"><span>+</span>togym</div>
+            <h1 className="journey-end-brand"><span>+</span>togym</h1>
             <small>BUILT FOR A STRONGER TOMORROW</small>
             <a href="#contact" className="primary-button">Start a conversation <span aria-hidden="true">↗</span></a>
           </div>
           <span className="visual-index">+TOGYM / OPERATIONS IN MOTION</span>
         </div>
 
-        <div className="scroll-cue"><span />SCROLL TO MOVE THROUGH THE STORY</div>
+        <div className="scroll-cue"><span />SCROLL THROUGH THE 16 SCENES</div>
       </div>
     </section>
   );
