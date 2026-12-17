@@ -1,32 +1,39 @@
-# +togym — Gym Management Marketing Site
+# Ovra
 
-An animated marketing website for **+togym**, a gym management SaaS platform. It introduces the product, shows a sample gym dashboard, and guides gym owners toward a product walkthrough.
+An editorial product landing page for Ovra, a fictional ceramic pendant lamp. The page tells the product story through a sequence of four full-screen scenes: the lamp and price, the design concept, the construction and specifications, and the preorder call to action.
 
-## What the site does
+## Run locally
 
-- Presents +togym with a responsive landing page, brand styling, and a dark theme with a light-theme option.
-- Shows the platform's core workflows: member management, check-ins, billing, class scheduling, trainer activity, and business reporting.
-- Uses a three-step, scroll-driven product story to connect the page copy to a full dashboard preview.
-- Adds GSAP and ScrollTrigger transitions, scroll progress, and reveal animations. Reduced-motion preferences are respected.
-- Displays the supplied athlete cutout in the hero and an interactive, auto-rotating 3D dumbbell near the final call to action.
-- Includes pricing information as a walkthrough request rather than publishing fixed plan prices.
-- Uses illustrative dashboard figures to demonstrate the product; replace them with approved production data before launch.
+This is a static site with no build step or package installation.
 
-## Run the site
+1. Clone the repository.
+2. Start any local static web server in the project directory. For example:
 
-This is a static site with no build step or package installation required. Open `index.html` directly for a local preview, or publish the repository root to GitHub Pages or another static host.
+   ~~~bash
+   python -m http.server 8000
+   ~~~
 
-The page loads GSAP, ScrollTrigger, the `<model-viewer>` component, and web fonts from CDNs. An internet connection is needed for those external resources. The 3D model is in `assets/togym-dumbbell.glb`; `assets/togym-dumbbell-data.js` provides the local-file preview fallback.
+3. Open [http://localhost:8000](http://localhost:8000).
 
-## Main files
+The artwork is loaded from the image URLs specified in the project brief through the Higgsfield image resizer, so the browser needs an internet connection to display the lamp renders. Inter and Inter Tight are embedded in index.html.
 
-- `index.html` — page content, navigation, product story, pricing, and calls to action.
-- `styles.css` — responsive layout, dark and light themes, typography, and animation styling.
-- `app.js` — theme toggle, mobile navigation, scroll state, GSAP animations, and 3D model loading.
-- `assets/` — logos, dashboard preview, athlete imagery, and the 3D model.
+## Experience
 
-## Before launch
+- Four viewport-sized scenes with custom one-section navigation instead of native page scrolling.
+- Wheel, trackpad, keyboard, and touch input with queued section steps and eased transitions.
+- The hero introduces the wordmark in staggered vertical strips, then drops in four ceramic lamp finishes on their cords.
+- Giant section words assemble and leave in staggered strips using the Web Animations API.
+- A measured, responsive layout adapts between the 1440 × 810 landscape frame and 390 × 844 portrait frame.
+- The exploded lamp scene presents product construction details and six concise specifications.
+- The final scene counts the displayed price down to $249 and invites visitors to preorder.
+- Reduced-motion preferences skip the entrance, strip, stagger, and scroll-tween effects.
+- Shared logo, social marks, buttons, line-art lamps, and cords are drawn with inline SVG and CSS.
 
-- Replace the sample dashboard metrics and member details with approved, accurate product data.
-- Set the recipient in the walkthrough `mailto:` links in `index.html`.
-- Confirm that the external CDN resources and the model asset are available on the chosen host.
+## Structure
+
+- index.html — the complete page, including its styles, layout, section input, and animation logic.
+- README.md — project overview and local run instructions.
+
+## Notes
+
+Ovra is a visual product concept. The preorder price and technical specifications are presentation content for this landing-page prototype and are not connected to a checkout or inventory service.
