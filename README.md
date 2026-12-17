@@ -2,20 +2,17 @@
 
 An editorial product landing page for Ovra, a fictional ceramic pendant lamp. The page tells the product story through a sequence of four full-screen scenes: the lamp and price, the design concept, the construction and specifications, and the preorder call to action.
 
-## Run locally
+## Preview locally
 
-This is a static site with no build step or package installation.
+This is a static site with no build step or package installation. Open index.html directly in a browser to preview it.
 
-1. Clone the repository.
-2. Start any local static web server in the project directory. For example:
+If you prefer a local web server and have Python installed, run this from the project directory:
 
-   ~~~bash
-   python -m http.server 8000
-   ~~~
+~~~bash
+python -m http.server 8000
+~~~
 
-3. Open [http://localhost:8000](http://localhost:8000).
-
-The artwork is loaded from the image URLs specified in the project brief through the Higgsfield image resizer, so the browser needs an internet connection to display the lamp renders. Inter and Inter Tight are embedded in index.html.
+Then open [http://localhost:8000](http://localhost:8000). The artwork is loaded from the image URLs specified in the project brief through the Higgsfield image resizer, so the browser needs an internet connection to display the lamp renders. Inter and Inter Tight are embedded in index.html.
 
 ## Experience
 
