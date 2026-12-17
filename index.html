@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="+togym brings gym memberships, check-ins, billing, class schedules, trainer activity, and business reports into one workspace.">
+  <meta property="og:title" content="+togym — Run your gym in one clear place">
+  <meta property="og:description" content="A connected gym management workspace for members, daily operations, and business performance.">
+  <meta property="og:image" content="assets/togym-dashboard.jpg">
+  <title>+togym — Gym Management, Made Clear</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-theme="dark">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/><path d="M8 9v6m4-6v6m4-6v6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M2.5 9h19M7 14h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m2 4h.01M12 14h.01M8 14h.01M16 18h.01M12 18h.01M8 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 5-7"/><path d="M16 6h4v4"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m-14-7 4-4m8 14 4-4M4 8l4-4m8 16 4-4M2 10l2-2m16 8 2-2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+  </svg>
+
+  <div class="site-frame">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="+togym home"><img class="brand-logo brand-logo-white" src="assets/togym-logo-white.png" alt="+togym"><img class="brand-logo brand-logo-dark" src="assets/togym-logo-dark.png" alt=""></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="#top">Home</a><a href="#about">About</a><a href="#features">Platform</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a class="nav-mobile-cta" href="#contact">Request a walkthrough <svg class="icon"><use href="#i-diagonal"/></svg></a></nav>
+        <div class="header-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="icon theme-moon"><use href="#i-moon"/></svg><svg class="icon theme-sun"><use href="#i-sun"/></svg><span class="theme-label">Light</span></button><a class="button button-nav" href="#contact">Request demo <svg class="icon"><use href="#i-diagonal"/></svg></a><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg class="icon menu-open"><use href="#i-menu"/></svg><svg class="icon menu-close"><use href="#i-close"/></svg></button></div>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-gridline" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow"><svg class="icon"><use href="#i-dumbbell"/></svg> GYM MANAGEMENT, IN CONTROL</p>
+          <h1 id="hero-title"><span>RUN YOUR GYM.</span><br>STRONGER<br>EVERY DAY.</h1>
+          <p class="hero-lede">Bring members, check-ins, billing, classes, and trainer performance together in one clear workspace.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#product-story">Explore the platform <svg class="icon"><use href="#i-arrow"/></svg></a><a class="button button-quiet" href="#contact">Request a walkthrough</a></div>
+          <div class="hero-meta"><span>+TOGYM / GYM OPERATIONS</span><span>01 <i></i> 03</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Athlete training in a dark gym environment">
+          <div class="athlete-halo"></div><div class="athlete-grid" aria-hidden="true"></div>
+          <img class="athlete-photo" src="assets/hero-character.png" alt="Athlete performing a dumbbell curl">
+          <div class="hero-photo-shade"></div>
+          <div class="hero-visual-index"><span>STRENGTH / 01</span><i></i><span>TRAIN WITH PURPOSE</span></div>
+          <div class="hero-vertical-note">MEMBERSHIP · OPERATIONS · MOMENTUM</div>
+        </div>
+        <a class="hero-scroll" href="#capability-marquee"><span>SCROLL TO EXPLORE</span><i></i></a>
+      </section>
+
+      <section class="capability-marquee" id="capability-marquee" aria-label="+togym product capabilities"><div class="marquee-track"><span>MEMBERSHIP</span><i>✳</i><span>CHECK-IN</span><i>✳</i><span>BILLING</span><i>✳</i><span>WORKOUTS</span><i>✳</i><span>TRAINERS</span><i>✳</i><span>REPORTS</span><i>✳</i><span>MEMBERSHIP</span><i>✳</i><span>CHECK-IN</span><i>✳</i><span>BILLING</span><i>✳</i><span>WORKOUTS</span><i>✳</i><span>TRAINERS</span><i>✳</i><span>REPORTS</span><i>✳</i></div></section>
+
+      <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
+        <div class="about-metric gsap-reveal"><span class="metric-caption">ACTIVE MEMBERS<br><small>EXAMPLE WORKSPACE</small></span><strong>248<span>+</span></strong><div class="metric-orbit" aria-hidden="true"><i></i><i></i></div></div>
+        <div class="about-copy gsap-reveal"><p class="eyebrow"><svg class="icon"><use href="#i-home"/></svg> ABOUT +TOGYM</p><h2 id="about-title">Keep the work moving.<br><span>Keep the view clear.</span></h2><p>Running a gym means balancing member care and daily operations. +togym brings those moving parts into one workspace, so your team can see what needs attention and act with context.</p><a class="text-link" href="#features">Explore the platform <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+        <div class="about-stats"><article class="about-stat gsap-reveal"><span>DAILY CHECK-INS</span><strong>312</strong><small>Example dashboard figure</small></article><article class="about-stat stat-highlight gsap-reveal"><span>ACTIVE TRAINERS</span><strong>8<span>+</span></strong><small>Example dashboard figure</small></article><article class="about-stat gsap-reveal"><span>CAPACITY AVAILABLE</span><strong>85<span>%</span></strong><small>Example dashboard figure</small></article><article class="about-story gsap-reveal"><span>THE +TOGYM APPROACH</span><h3>One connected view<br>for the gym floor.</h3><p>Member records, attendance, billing, scheduling, trainers, and reports in one daily workflow.</p><a href="#product-story">See how it works <svg class="icon"><use href="#i-arrow"/></svg></a></article></div>
+      </section>
+
+      <section class="product-story" id="product-story" aria-label="Three ways +togym supports your gym">
+        <div class="story-layout section-wrap">
+          <div class="story-copy">
+            <article class="story-step is-active" data-story="members" aria-current="step"><span class="story-index">01 / MEMBERSHIP</span><p class="eyebrow">MEMBER MANAGEMENT</p><h2>Know every member<br><span>at a glance.</span></h2><p>Keep plans, visit history, contact details, and membership status together, so your team can pick up the conversation with context.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Member profiles and plans</li><li><svg class="icon"><use href="#i-check"/></svg>Visit history and status</li></ul></article>
+            <article class="story-step" data-story="operations"><span class="story-index">02 / DAILY OPERATIONS</span><p class="eyebrow">CHECK-INS &amp; BILLING</p><h2>Keep the front desk<br><span>in rhythm.</span></h2><p>Record arrivals, check floor capacity, review payments, and follow up on dues from the same workspace.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Check-ins and live occupancy</li><li><svg class="icon"><use href="#i-check"/></svg>Billing, dues, and renewals</li></ul></article>
+            <article class="story-step" data-story="insights"><span class="story-index">03 / BUSINESS VIEW</span><p class="eyebrow">REPORTING &amp; TRAINERS</p><h2>See where the gym<br><span>stands today.</span></h2><p>Bring collections, visits, trainer activity, and revenue into view to make the next decision with better context.</p><ul><li><svg class="icon"><use href="#i-check"/></svg>Revenue and expense overview</li><li><svg class="icon"><use href="#i-check"/></svg>Trainer activity and reporting</li></ul></article>
+          </div>
+          <div class="story-stage-wrap"><div class="story-stage" id="story-stage"><div class="story-stage-top"><span class="story-brand"><b>+</b>togym</span><span class="story-stage-label" id="story-stage-label">MEMBERSHIP OVERVIEW</span><span class="story-live"><i></i> WORKSPACE</span></div><div class="story-screen"><img src="assets/togym-dashboard.jpg" alt="+togym dashboard preview with member, billing, check-in, trainer, and revenue data" loading="lazy"><div class="screen-tint"></div><div class="story-callout" id="story-callout"><span id="story-callout-label">MEMBERS</span><b id="story-callout-value">248</b><small id="story-callout-detail">Active members · example workspace</small></div><div class="story-screen-caption"><span>GYM OVERVIEW</span><span>+TOGYM / APP</span></div></div><div class="story-stage-bottom"><span class="story-step-status"><i></i><b id="story-status">MEMBERSHIP OVERVIEW</b></span><div class="story-progress"><i id="story-progress"></i></div><span id="story-count">01 / 03</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="services-section section-wrap" id="features" aria-labelledby="services-title"><div class="services-heading gsap-reveal"><div><p class="eyebrow"><svg class="icon"><use href="#i-dumbbell"/></svg> CORE SERVICES</p><h2 id="services-title"><span>Everything you need</span><br>to run the gym.</h2></div><a class="button button-quiet" href="#contact">Explore +togym <svg class="icon"><use href="#i-arrow"/></svg></a></div><div class="services-grid"><article class="service-card gsap-reveal"><div class="service-card-head"><span>01 / MEMBERSHIP</span><svg class="icon"><use href="#i-users"/></svg></div><div class="service-visual member-visual"><div class="mini-member-row"><i>PK</i><span><b>Member profiles</b><small>Plans · visits · status</small></span><em>ACTIVE</em></div><div class="mini-member-row"><i>SR</i><span><b>Membership dues</b><small>Renewals · payments</small></span><em class="due-state">DUE</em></div></div><h3>Member management</h3><p>Profiles, membership plans, visit history, and due status together.</p></article><article class="service-card gsap-reveal"><div class="service-card-head"><span>02 / FRONT DESK</span><svg class="icon"><use href="#i-scan"/></svg></div><div class="service-visual attendance-visual"><div class="attendance-count"><span>CHECK-INS TODAY</span><b>312</b><small>Example workspace</small></div><div class="attendance-track"><i style="--fill:40%"></i><i style="--fill:68%"></i><i style="--fill:50%"></i><i style="--fill:82%"></i><i style="--fill:60%"></i><i style="--fill:93%"></i><i style="--fill:73%"></i></div><div class="attendance-caption"><span>FLOOR OCCUPANCY</span><b>12 / 80</b></div></div><h3>Check-ins &amp; capacity</h3><p>Record arrivals and understand the live rhythm of your gym floor.</p></article><article class="service-card gsap-reveal"><div class="service-card-head"><span>03 / BUSINESS VIEW</span><svg class="icon"><use href="#i-chart"/></svg></div><div class="service-visual revenue-visual"><div class="revenue-visual-head"><span>REVENUE ANALYTICS</span><b>₹1,28,500</b><small>Example dashboard figure</small></div><div class="revenue-bars"><i style="--height:35%"></i><i style="--height:52%"></i><i style="--height:42%"></i><i style="--height:76%"></i><i style="--height:59%"></i><i style="--height:88%"></i><i style="--height:68%"></i></div></div><h3>Billing &amp; reporting</h3><p>Review collections, expenses, pending dues, and business activity.</p></article></div></section>
+
+      <section class="trainer-section section-wrap" aria-labelledby="trainer-title"><div class="trainer-story gsap-reveal"><p class="eyebrow"><svg class="icon"><use href="#i-dumbbell"/></svg> TRAINER WORKSPACE</p><h2 id="trainer-title"><span>Support the team</span><br>behind every session.</h2><p>See trainer assignments, client activity, and trainer-managed revenue alongside member and business details.</p><a class="text-link" href="#contact">View trainer tools <svg class="icon"><use href="#i-arrow"/></svg></a></div><div class="trainer-feature gsap-reveal"><div class="trainer-feature-top"><span>PERSONAL TRAINER</span><span class="demo-tag"><i></i> EXAMPLE DATA</span></div><div class="trainer-person"><div class="trainer-monogram">KB</div><div><h3>Karthik Bhat</h3><span>Personal Trainer · Strength</span></div><span class="trainer-more">···</span></div><div class="trainer-kpis"><div><span>CLIENTS</span><b>24+</b><small>2 active</small></div><div><span>TRAINER REVENUE</span><b>₹68,000</b><small>Dashboard preview</small></div></div><div class="trainer-revenue-row"><span><i></i> Trainer collections</span><b>₹45,000</b></div><div class="trainer-feature-foot"><span>TRAINER PROFILE</span><span>REVENUE OVERVIEW <svg class="icon"><use href="#i-arrow"/></svg></span></div></div></section>
+
+      <section class="workout-categories section-wrap" aria-labelledby="workout-categories-title"><div class="categories-head gsap-reveal"><div><p class="eyebrow"><svg class="icon"><use href="#i-calendar"/></svg> WORKOUTS &amp; SCHEDULING</p><h2 id="workout-categories-title">A better rhythm for<br><span>the training week.</span></h2></div><p>Bring weekly schedules, workouts, trainer assignments, and attendance into one operational view.</p></div><div class="category-grid"><article class="category-card gsap-reveal"><span>01</span><svg class="icon"><use href="#i-dumbbell"/></svg><b>Strength &amp; workouts</b><small>Keep workout details close to the schedule.</small></article><article class="category-card gsap-reveal"><span>02</span><svg class="icon"><use href="#i-calendar"/></svg><b>Class scheduling</b><small>See sessions and weekly plans together.</small></article><article class="category-card gsap-reveal"><span>03</span><svg class="icon"><use href="#i-users"/></svg><b>Trainer assignments</b><small>Connect coaches with member activity.</small></article><article class="category-card gsap-reveal"><span>04</span><svg class="icon"><use href="#i-check"/></svg><b>Daily attendance</b><small>Keep check-ins part of the bigger picture.</small></article></div></section>
+
+      <section class="pricing-section section-wrap" id="pricing" aria-labelledby="pricing-title"><div class="pricing-heading gsap-reveal"><p class="eyebrow"><svg class="icon"><use href="#i-card"/></svg> PRICING &amp; PRODUCT FIT</p><h2 id="pricing-title"><span>One connected platform.</span><br>A setup for your gym.</h2><p>Walk through memberships, daily operations, trainer workflows, and reporting with the +togym team. Ask for current pricing during your walkthrough.</p></div><div class="pricing-panel gsap-reveal"><div class="pricing-panel-copy"><span class="pricing-label">+TOGYM / GYM MANAGEMENT</span><h3>See the whole<br>workspace in action.</h3><p>Explore the tools that bring member experience and gym operations together.</p><a class="button button-primary" href="#contact">Request pricing details <svg class="icon"><use href="#i-diagonal"/></svg></a></div><div class="pricing-includes"><span>EXPLORE THE PLATFORM</span><div><svg class="icon"><use href="#i-check"/></svg><span><b>Memberships &amp; check-ins</b><small>Profiles, plans, attendance, and capacity</small></span></div><div><svg class="icon"><use href="#i-check"/></svg><span><b>Billing &amp; class schedules</b><small>Payments, dues, renewals, and workouts</small></span></div><div><svg class="icon"><use href="#i-check"/></svg><span><b>Trainers &amp; business reports</b><small>Coach activity, revenue, and performance</small></span></div></div></div></section>
+
+      <section class="closing-section" id="contact" aria-labelledby="closing-title"><div class="closing-inner section-wrap"><div class="closing-copy gsap-reveal"><p class="eyebrow"><svg class="icon"><use href="#i-dumbbell"/></svg> RUN YOUR GYM WITH CLARITY</p><h2 id="closing-title">Build a stronger<br><span>everyday workflow.</span></h2><p>See how +togym brings your members, team, and gym operations into one clear view.</p><a class="button button-primary button-large" href="mailto:?subject=+togym%20product%20walkthrough&body=Hi%20+togym%2C%20I%E2%80%99d%20like%20to%20learn%20more%20about%20the%20gym%20management%20platform.">Request a product walkthrough <svg class="icon"><use href="#i-diagonal"/></svg></a><small class="closing-note">Opens a prefilled email draft.</small></div><div class="closing-model-wrap gsap-reveal"><span class="closing-model-label">+TOGYM / TRAINING EQUIPMENT</span><model-viewer class="closing-model" data-model-src="assets/togym-dumbbell.glb" alt="Rotating 3D sci-fi dumbbell" camera-controls auto-rotate disable-zoom rotation-per-second="18deg" shadow-intensity="1" exposure="1.12" environment-image="neutral" interaction-prompt="none"></model-viewer><small>STRENGTH · MOVEMENT · MOMENTUM</small></div></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-top section-wrap"><a class="brand" href="#top" aria-label="+togym home"><img class="brand-logo brand-logo-white" src="assets/togym-logo-white.png" alt="+togym"><img class="brand-logo brand-logo-dark" src="assets/togym-logo-dark.png" alt=""></a><span>GYM MANAGEMENT, MADE CLEAR</span><a href="#contact">REQUEST A WALKTHROUGH <svg class="icon"><use href="#i-arrow"/></svg></a></div><div class="footer-main section-wrap"><div class="footer-primary"><p>One thoughtful workspace for the daily work behind a great gym.</p><span>+TOGYM / FITNESS OPERATIONS</span></div><div class="footer-nav"><span>EXPLORE</span><a href="#about">About</a><a href="#features">Platform</a><a href="#pricing">Pricing</a></div><div class="footer-nav"><span>PRODUCT</span><a href="#product-story">Member management</a><a href="#product-story">Check-ins &amp; billing</a><a href="#product-story">Reports &amp; trainers</a></div><div class="footer-nav"><span>GET STARTED</span><a href="#contact">Request a walkthrough</a><a href="#top">Back to top ↑</a></div></div><div class="footer-bottom section-wrap"><span>© <span id="year">2026</span> +togym. All rights reserved.</span><span>MEMBERSHIP <i>·</i> OPERATIONS <i>·</i> MOMENTUM</span></div></footer>
+  </div>
+</body>
+</html>
