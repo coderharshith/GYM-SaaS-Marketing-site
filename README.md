@@ -1,38 +1,38 @@
-# +togym — Gym Management Platform
+# +togym — Gym Management SaaS
 
-A single-page marketing experience for +togym, a gym management SaaS platform. The site introduces a connected workspace for membership records, check-ins, billing and dues, class schedules, trainer operations, and business reporting. It uses the supplied dashboard and brand assets to present the product without changing the four-scene editorial layout.
+A React marketing site for +togym, a gym operations platform. The landing page turns the product story into a cinematic, scroll-driven journey, then presents an interactive dashboard preview built from individual React components.
 
-## Preview locally
-
-The site is static and has no build step or package installation. From this folder, start a local server:
+## Run locally
 
 ```bash
-python -m http.server 8000
+npm install
+npm run dev
 ```
 
-Then open [http://localhost:8000](http://localhost:8000). The page loads its 3D viewer from Google's model-viewer CDN, so an internet connection is needed for the dumbbell to render. The GLB model and the other visual assets are served locally.
+Vite prints a local URL when the development server starts. Create a production build with `npm run build`, or preview the build with `npm run preview`.
 
 ## Experience
 
-- Four viewport-sized scenes tell the product story: gym operations, a dashboard walkthrough, platform capabilities, and a demo call to action.
-- Wheel, trackpad, keyboard, touch, and navigation controls move between scenes with eased, one-scene-at-a-time transitions.
-- Large section words enter and leave in staggered vertical strips. The hero adds an animated athlete reveal and subtle scroll parallax.
-- The walkthrough scene assembles a white dashboard from individual UI parts: navigation, metric cards, revenue bars, trainer details, and sample member rows.
-- The dashboard's 7-day/month controls update its sample figures and chart. The member search filters the preview list, while values and panels animate into place on entry.
-- The platform scene uses a separate component-built revenue chart and staged feature copy; no flattened dashboard screenshot is used in the page.
-- The final scene loads and slowly rotates the supplied 3D dumbbell model, with a gentle floating motion and an animated example member count.
-- The responsive layout uses separate measured layouts for landscape and portrait screens. Reduced-motion preferences skip the entrance and scroll-tween effects.
-- Inter and Inter Tight are embedded in `index.html`; the +togym wordmark, athlete, dashboard, and model are stored in `assets/`.
+- A pinned, 16-beat hero changes its copy as the visitor scrolls through the gym-management story.
+- GSAP and ScrollTrigger choreograph the athlete artwork, purple pull trail, dashboard entrance, progress indicator, and transitions between story beats.
+- The supplied GLB dumbbell is rendered with Three.js, responds to scroll progress, and loads when the 3D moment enters the story. A procedural dumbbell is used if the model cannot load.
+- The white dashboard is made from React UI parts instead of a flattened screenshot. Its reporting-period buttons update sample revenue and check-in figures and the chart; the member search filters the example rows.
+- Platform, feature, and contact sections continue the black, purple, and white-app visual system.
+- The layout adapts to smaller screens and respects reduced-motion preferences.
 
 ## Product content
 
-The page describes +togym as a gym operations workspace and highlights member profiles and plans, attendance, capacity, revenue, dues, trainer activity, schedules, and reports. Figures and member details in the interactive preview are illustrative demo content, not live customer or account data. The request-demo action opens a prefilled email draft and is not connected to a booking service.
+Dashboard names and figures are illustrative examples based on the supplied product reference, not live customer or account data. The request-demo link opens an email draft and is not connected to a booking service. No subscription prices are published.
 
-## Project files
+## Project structure
 
-- `index.html` — page markup, embedded styles, responsive positioning, and interaction/animation code.
-- `assets/togym-logo-dark.png` — wordmark for the warm light canvas.
-- `assets/hero-character.png` — supplied isolated athlete used in the hero.
-- `assets/togym-dumbbell.glb` — supplied rotating 3D dumbbell model.
-- Dashboard panels and charts are composed from HTML, CSS, and inline SVG in `index.html`.
-- `README.md` — project overview and preview instructions.
+- `src/App.jsx` — page composition.
+- `src/components/HeroJourney.jsx` — pinned 16-scene scroll story.
+- `src/components/DashboardPreview.jsx` — interactive dashboard, chart, and example member list.
+- `src/components/DumbbellScene.jsx` — Three.js GLB scene and fallback model.
+- `src/components/Sections.jsx` — platform, feature, workflow, contact, and footer sections.
+- `src/styles.css` — theme, responsive layout, and dashboard styling.
+- `assets/hero-character.png` — supplied isolated athlete artwork.
+- `assets/togym-dumbbell.glb` — supplied 3D dumbbell model.
+
+The page loads Barlow Condensed and DM Sans from Google Fonts; a connection is needed for those web fonts. The React, GSAP, and Three.js packages are installed through npm and bundled by Vite.
