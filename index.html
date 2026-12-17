@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F6F1EC">
-  <meta name="description" content="Ovra — a ceramic pendant lamp with a simple dome form, matte finish and warm, diffused light.">
-  <title>Ovra — Light, considered</title>
+  <meta name="description" content="+togym brings gym memberships, check-ins, billing, class schedules, trainer operations, and business reporting into one clear workspace.">
+  <title>+togym — Gym Management, Made Clear</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <style>
     /* The two typefaces are embedded so the site does not need a font service. */
     @font-face {
@@ -33,6 +34,7 @@
       --coral: #D58767;
       --cocoa: #715849;
       --cream: #CCBCAA;
+      --brand-purple: #B12AE8;
       --ease-out: cubic-bezier(.2, .7, .3, 1);
     }
     * { box-sizing: border-box; }
@@ -86,9 +88,9 @@
     .logo {
       position: absolute;
       display: block;
-      width: 24px;
-      height: 22px;
-      fill: var(--ink);
+      width: 84px;
+      height: 28px;
+      object-fit: contain;
     }
     .nav {
       position: absolute;
@@ -133,33 +135,43 @@
     .soc a:hover { opacity: 1; transform: translateY(-2px); }
     .soc svg { display: block; width: 100%; height: 100%; }
 
-    /* Artwork uses the provided transparent image sheets and their exact crop coordinates. */
-    .lamp, .line-art {
+    /* Supplied gym imagery sits directly on the warm paper canvas, without an added frame. */
+    .hero-athlete, .dashboard-demo, .dashboard-chart {
       position: absolute;
       pointer-events: none;
     }
-    .lamp { background: transparent; transform-origin: center top; }
-    .lamp::before {
-      position: absolute;
-      z-index: 0;
-      bottom: calc(100% - 2px);
-      left: 50.1%;
-      width: max(1.5px, 2.98%);
-      height: 3000px;
-      background: var(--cord, var(--apricot));
-      content: "";
-      transform: translateX(-50%);
+    .hero-athlete {
+      z-index: 1;
+      display: block;
+      max-width: none;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 20px 30px rgba(33, 23, 15, .12));
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
     }
-    .lamp.concept-lamp::before { left: 52.8%; width: max(1.5px, 2.84%); }
-    .lamp::after {
+    .dashboard-demo, .dashboard-chart {
+      z-index: 1;
+      display: block;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 22px 34px rgba(33, 23, 15, .14));
+      opacity: 0;
+    }
+    .dashboard-chart { object-fit: cover; object-position: right 20%; }
+    .closing-model {
       position: absolute;
       z-index: 1;
-      inset: 0;
-      background-image: var(--lamp-image);
-      background-repeat: no-repeat;
-      background-size: var(--lamp-size);
-      background-position: var(--lamp-position);
-      content: "";
+      display: block;
+      max-width: none;
+      background: transparent;
+      --poster-color: transparent;
+      filter: drop-shadow(0 24px 28px rgba(33, 23, 15, .12));
+      animation: model-float 6s ease-in-out infinite;
+    }
+    @keyframes model-float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -10px; }
     }
     .copy, .price, .specs-label, .spec, .order-head {
       position: absolute;
@@ -245,33 +257,6 @@
       white-space: nowrap;
       will-change: transform;
     }
-    .line-art {
-      height: auto;
-      overflow: visible;
-      color: var(--ink);
-    }
-    .line-art svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-      fill: none;
-      stroke: currentColor;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .line-art::before {
-      position: absolute;
-      z-index: -1;
-      bottom: calc(100% - 1px);
-      left: 50%;
-      width: var(--cord-width, 6px);
-      height: 3000px;
-      border-right: 1.4px solid var(--ink);
-      border-left: 1.4px solid var(--ink);
-      content: "";
-      transform: translateX(-50%);
-    }
     .specs-label { font-weight: 700; }
     .spec {
       font-weight: 400;
@@ -300,26 +285,23 @@
     .concept-word { z-index: 2; }
     .exploded-copy { z-index: 5; }
     .specs-label, .spec { z-index: 5; }
-    html.port .lamp::before, html.port .line-art::before {
-      -webkit-mask-image: linear-gradient(to bottom, transparent var(--ft), #000 calc(var(--ft) + 50px));
-      mask-image: linear-gradient(to bottom, transparent var(--ft), #000 calc(var(--ft) + 50px));
-    }
     .reduced-motion #track { will-change: auto; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; }
       .nav a, .nav a::after, .soc a, .outline-button { transition-duration: .01ms !important; }
+      .closing-model { animation: none; }
     }
   </style>
 </head>
 <body>
-  <main id="stage" aria-label="Ovra pendant lamp product story">
+  <main id="stage" aria-label="+togym gym management platform">
     <div id="track">
-      <section class="section hero" id="s0" aria-label="Ovra pendant lamp">
+      <section class="section hero" id="s0" aria-label="+togym gym management">
         <div class="chrome intro-hide">
-          <svg class="logo" viewBox="0 0 24 22" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z"/></svg>
+          <img class="logo" src="assets/togym-logo-dark.png" alt="+togym">
           <nav class="nav" aria-label="Main navigation">
-            <a href="#s2" data-target="2">Specs</a><a href="#s1" data-target="1">About</a><a href="#s3" data-target="3">Store</a>
+            <a href="#s0" data-target="0">Overview</a><a href="#s2" data-target="2">Platform</a><a href="#s1" data-target="1">Demo</a>
           </nav>
           <div class="soc" aria-label="Social links">
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="4.3" fill="var(--ink)"/><rect x="5.3" y="5.3" width="9.4" height="9.4" rx="2.7" fill="none" stroke="var(--bg)" stroke-width="1.25"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="var(--bg)" stroke-width="1.15"/><circle cx="14.25" cy="5.95" r=".85" fill="var(--bg)"/></svg></a>
@@ -327,21 +309,18 @@
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink)"/><path fill="var(--bg)" d="M11.8 18v-6.6H14l.33-2.58H11.8V7.17c0-.75.21-1.26 1.28-1.26h1.37V3.6c-.24-.03-1.07-.1-2.04-.1-2.02 0-3.4 1.23-3.4 3.49v1.95H6.73v2.58h2.28V18Z"/></svg></a>
           </div>
         </div>
-        <div class="lamp intro-hide" data-crop="q3" data-hero-lamp style="--cord:#CCBCAA"></div>
-        <div class="lamp intro-hide" data-crop="q1" data-hero-lamp style="--cord:#D58767"></div>
-        <div class="giant hero-word" data-word="ovra" aria-label="Ovra"><span class="ghost">ovra</span></div>
-        <div class="lamp intro-hide" data-crop="q2" data-hero-lamp style="--cord:#715849"></div>
-        <div class="lamp intro-hide" data-crop="q0" data-hero-lamp style="--cord:#C88F6F"></div>
-        <p class="price intro-hide"><sup>$</sup><span>249</span></p>
-        <div class="copy intro-hide hero-copy">Ovra is a pendant lamp that brings soft, ambient light to any space, with a simple dome form, matte ceramic finish, and a warm, diffused glow.</div>
-        <a class="outline-button intro-hide" href="#s3" data-target="3">Preorder<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <img class="hero-athlete intro-hide" data-hero-visual src="assets/hero-character.png" alt="Athlete representing the strength and training supported by +togym">
+        <div class="giant hero-word" data-word="gym in sync" aria-label="Gym in sync"><span class="ghost">gym in sync</span></div>
+        <p class="price intro-hide"><sup>CHECK-INS</sup><span>312</span></p>
+        <div class="copy intro-hide hero-copy">A clearer way to run your gym. Track members, check-ins, billing, classes, and trainer activity from one connected workspace.</div>
+        <a class="outline-button intro-hide" href="#s1" data-target="1">See the demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
       </section>
 
-      <section class="section concept" id="s1" aria-label="The design concept">
+      <section class="section concept" id="s1" aria-label="Gym management dashboard demo">
         <div class="chrome">
-          <svg class="logo" viewBox="0 0 24 22" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z"/></svg>
+          <img class="logo" src="assets/togym-logo-dark.png" alt="+togym">
           <nav class="nav" aria-label="Main navigation">
-            <a href="#s2" data-target="2">Specs</a><a href="#s1" data-target="1">About</a><a href="#s3" data-target="3">Store</a>
+            <a href="#s0" data-target="0">Overview</a><a href="#s2" data-target="2">Platform</a><a href="#s1" data-target="1">Demo</a>
           </nav>
           <div class="soc" aria-label="Social links">
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="4.3" fill="var(--ink)"/><rect x="5.3" y="5.3" width="9.4" height="9.4" rx="2.7" fill="none" stroke="var(--bg)" stroke-width="1.25"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="var(--bg)" stroke-width="1.15"/><circle cx="14.25" cy="5.95" r=".85" fill="var(--bg)"/></svg></a>
@@ -349,21 +328,19 @@
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink)"/><path fill="var(--bg)" d="M11.8 18v-6.6H14l.33-2.58H11.8V7.17c0-.75.21-1.26 1.28-1.26h1.37V3.6c-.24-.03-1.07-.1-2.04-.1-2.02 0-3.4 1.23-3.4 3.49v1.95H6.73v2.58h2.28V18Z"/></svg></a>
           </div>
         </div>
-        <div class="lamp soft-lamp" data-crop="q3" data-fade-cord style="--cord:#CCBCAA"></div>
-        <div class="lamp soft-lamp" data-crop="q2" data-fade-cord style="--cord:#715849"></div>
-        <div class="lamp concept-lamp" data-crop="b" data-fade-cord style="--cord:#C58159"></div>
+        <img class="dashboard-demo" src="assets/togym-dashboard-overview.png" alt="Example +togym gym management dashboard showing revenue, members, check-ins, trainers, and member records">
         <div class="copy concept-copy">
-          <p>The project explores a pendant lamp that distills light to its essentials, finding a balance between form, material, and atmosphere.</p>
-          <p>The dome is inspired by a timeless silhouette, reinterpreted for modern spaces with a matte ceramic finish and a soft, uniform glow from an opal diffuser.</p>
+          <p>One connected workspace brings the daily details of your gym into view, from membership activity and front-desk check-ins to payments and classes.</p>
+          <p>See trainer assignments, capacity, pending dues, and revenue alongside member records, so your team can spot what needs attention and keep the floor moving.</p>
         </div>
-        <div class="giant concept-word" data-word="concept" aria-label="Concept"><span class="ghost">concept</span></div>
+        <div class="giant concept-word" data-word="platform" aria-label="Platform"><span class="ghost">platform</span></div>
       </section>
 
-      <section class="section exploded" id="s2" aria-label="Construction and specifications">
+      <section class="section exploded" id="s2" aria-label="+togym platform features">
         <div class="chrome">
-          <svg class="logo" viewBox="0 0 24 22" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z"/></svg>
+          <img class="logo" src="assets/togym-logo-dark.png" alt="+togym">
           <nav class="nav" aria-label="Main navigation">
-            <a href="#s2" data-target="2">Specs</a><a href="#s1" data-target="1">About</a><a href="#s3" data-target="3">Store</a>
+            <a href="#s0" data-target="0">Overview</a><a href="#s2" data-target="2">Platform</a><a href="#s1" data-target="1">Demo</a>
           </nav>
           <div class="soc" aria-label="Social links">
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="4.3" fill="var(--ink)"/><rect x="5.3" y="5.3" width="9.4" height="9.4" rx="2.7" fill="none" stroke="var(--bg)" stroke-width="1.25"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="var(--bg)" stroke-width="1.15"/><circle cx="14.25" cy="5.95" r=".85" fill="var(--bg)"/></svg></a>
@@ -371,25 +348,25 @@
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink)"/><path fill="var(--bg)" d="M11.8 18v-6.6H14l.33-2.58H11.8V7.17c0-.75.21-1.26 1.28-1.26h1.37V3.6c-.24-.03-1.07-.1-2.04-.1-2.02 0-3.4 1.23-3.4 3.49v1.95H6.73v2.58h2.28V18Z"/></svg></a>
           </div>
         </div>
-        <div class="copy exploded-copy">Ovra is built for lasting, everyday use, with an efficient LED light engine, a high-transmission opal diffuser, and a simple, serviceable design that comes apart with ease.</div>
-        <a class="outline-button exploded-button" href="#s3" data-target="3">Preorder<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <p class="specs-label">Specs</p>
+        <div class="copy exploded-copy">A practical view of daily operations helps owners and staff make the next decision with the same clear context.</div>
+        <a class="outline-button exploded-button" href="#s3" data-target="3">Request demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="specs-label">Platform</p>
         <div class="specs">
-          <div class="spec">24W integrated<br>LED (2300 lm)</div>
-          <div class="spec">2700K warm white<br>(CRI 90)</div>
-          <div class="spec">Dimmable<br>(triac / 0–10V)</div>
-          <div class="spec">12&quot; (300 mm)<br>diameter</div>
-          <div class="spec">Matte ceramic<br>shade</div>
-          <div class="spec">10 ft (3 m)<br>fabric cord</div>
+          <div class="spec">Member profiles<br>Plans and visit history</div>
+          <div class="spec">Fast check-ins<br>Daily attendance</div>
+          <div class="spec">Billing &amp; dues<br>Payments and renewals</div>
+          <div class="spec">Class schedules<br>Sessions and workouts</div>
+          <div class="spec">Trainer workspace<br>Assignments and clients</div>
+          <div class="spec">Business reports<br>Revenue and expenses</div>
         </div>
-        <div class="lamp exploded-lamp" data-crop="c" data-fade-cord style="--cord:#775540"></div>
+        <img class="dashboard-chart" src="assets/togym-dashboard-overview.png" alt="" aria-hidden="true">
       </section>
 
-      <section class="section preorder" id="s3" aria-label="Preorder Ovra">
+      <section class="section preorder" id="s3" aria-label="Request a +togym walkthrough">
         <div class="chrome">
-          <svg class="logo" viewBox="0 0 24 22" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z"/></svg>
+          <img class="logo" src="assets/togym-logo-dark.png" alt="+togym">
           <nav class="nav" aria-label="Main navigation">
-            <a href="#s2" data-target="2">Specs</a><a href="#s1" data-target="1">About</a><a href="#s3" data-target="3">Store</a>
+            <a href="#s0" data-target="0">Overview</a><a href="#s2" data-target="2">Platform</a><a href="#s1" data-target="1">Demo</a>
           </nav>
           <div class="soc" aria-label="Social links">
             <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="4.3" fill="var(--ink)"/><rect x="5.3" y="5.3" width="9.4" height="9.4" rx="2.7" fill="none" stroke="var(--bg)" stroke-width="1.25"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="var(--bg)" stroke-width="1.15"/><circle cx="14.25" cy="5.95" r=".85" fill="var(--bg)"/></svg></a>
@@ -397,11 +374,10 @@
             <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" rx="3" fill="var(--ink)"/><path fill="var(--bg)" d="M11.8 18v-6.6H14l.33-2.58H11.8V7.17c0-.75.21-1.26 1.28-1.26h1.37V3.6c-.24-.03-1.07-.1-2.04-.1-2.02 0-3.4 1.23-3.4 3.49v1.95H6.73v2.58h2.28V18Z"/></svg></a>
           </div>
         </div>
-        <h1 class="order-head">Preorder now for $<span id="tick">249</span></h1>
-        <a class="outline-button preorder-button" href="#s3" data-target="3">Preorder<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-        <div class="line-art line-large" data-fade-cord aria-hidden="true"><svg viewBox="0 0 306 300"><g stroke-width="1.6"><path d="M151 -1V88M155 -1V88M145 88h16l2 12h-20z"/><path d="M6 262c0-92 64-162 147-162s147 70 147 162"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></g></svg></div>
-        <div class="line-art line-small" data-fade-cord aria-hidden="true"><svg viewBox="0 0 306 300"><g stroke-width="1.6"><path d="M151 -1V88M155 -1V88M145 88h16l2 12h-20z"/><path d="M6 262c0-92 64-162 147-162s147 70 147 162"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></g></svg></div>
-        <div class="giant preorder-word" data-word="preorder" aria-label="Preorder"><span class="ghost">preorder</span></div>
+        <h1 class="order-head">Your example workspace: <span id="tick">248</span> members</h1>
+        <a class="outline-button preorder-button" href="mailto:?subject=%2Btogym%20product%20walkthrough&body=Hi%20%2Btogym%2C%20I%E2%80%99d%20like%20to%20see%20the%20gym%20management%20platform.">Request a demo<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <model-viewer class="closing-model" data-model-src="assets/togym-dumbbell.glb" alt="Rotating 3D sci-fi dumbbell beside the +togym walkthrough message" camera-controls auto-rotate disable-zoom rotation-per-second="18deg" shadow-intensity="1" exposure="1.12" environment-image="neutral" interaction-prompt="none"></model-viewer>
+        <div class="giant preorder-word" data-word="members" aria-label="Members"><span class="ghost">members</span></div>
       </section>
     </div>
   </main>
@@ -414,42 +390,25 @@
       const track = document.getElementById("track");
       const sections = Array.from(document.querySelectorAll(".section"));
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const assets = {
-        a: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192941_a8fc605c-0e19-4dd4-bd85-4425a57e3fe1.png",
-        b: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192943_f5325b01-3cc7-4b2d-902a-1f36fb60bbe0.png",
-        c: "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261215_192945_54e7ccc1-eedc-4b01-9f5d-7701355abdce.png"
-      };
-      const crops = {
-        q0: { image: "a", x: 76, y: 4, w: 872, h: 849, naturalW: 2048, cx: .501, cw: .0298 },
-        q1: { image: "a", x: 1100, y: 4, w: 872, h: 849, naturalW: 2048, cx: .501, cw: .0298 },
-        q2: { image: "a", x: 76, y: 1028, w: 872, h: 849, naturalW: 2048, cx: .501, cw: .0298 },
-        q3: { image: "a", x: 1100, y: 1028, w: 872, h: 849, naturalW: 2048, cx: .501, cw: .0298 },
-        b: { image: "b", x: 230, y: 0, w: 1515, h: 1294, naturalW: 2048, cx: .528, cw: .0284 },
-        c: { image: "c", x: 72, y: 0, w: 1212, h: 1956, naturalW: 1360, cx: .5, cw: .0305 }
-      };
+      const previewAspect = 1611 / 976;
+      const athleteAspect = 601 / 971;
       const landscape = {
-        hero: { cream: [1076,259,302], coral: [1220,620,320], word: [48,424,692], cocoa: [877,443,314], apricot: [768,783,375], price: [58,505,28], copy: [190,508,330,17,26], button: [190,662,178,48,18] },
-        concept: { cream: [1175,190,330,14], cocoa: [1425,905,470,18], lamp: [455,576,550], copy: [822,199,372,17,27], word: [36,756,1022] },
-        exploded: { copy: [133,175,420,18,27], button: [133,355,182,48,18], label: [55,540,18], lamp: [997,790,447], specs: [[147,540,170,16,24],[333,540,170,16,24],[538,540,170,16,24],[147,652,170,16,24],[333,652,170,16,24],[538,652,170,16,24]] },
-        preorder: { head: [108,128,46], button: [109,222,172,48,18], large: [909,330,306], small: [1202,234,228], word: [44,700,1024] }
+        hero: { visual: [1068,810,480], word: [48,424,692], price: [58,505,28], copy: [190,508,330,17,26], button: [190,662,178,48,18] },
+        concept: { preview: [455,576,550], copy: [822,199,372,17,27], word: [36,756,1022] },
+        exploded: { copy: [133,175,420,18,27], button: [133,355,182,48,18], label: [55,540,18], chart: [997,690,510,218], specs: [[147,540,170,16,24],[333,540,170,16,24],[538,540,170,16,24],[147,652,170,16,24],[333,652,170,16,24],[538,652,170,16,24]] },
+        preorder: { head: [108,128,46], button: [109,222,172,48,18], model: [1120,650,460,460], word: [44,700,1024] }
       };
       const portrait = {
-        hero: { cream: [318,150,104], coral: [332,322,112], word: [16,530,358], cocoa: [200,240,128], apricot: [218,424,172], price: [20,570,22], copy: [20,610,350,15,22], button: [20,722,156,44,16] },
-        concept: { cream: [338,110,150,10], cocoa: [392,800,210,12], lamp: [225,372,300], copy: [20,410,350,14,21], word: [12,790,366] },
-        exploded: { copy: [20,452,350,14,21], button: [20,560,156,44,15], label: [20,642,15], lamp: [250,428,196], specs: [[34,672,100,12,17],[154,672,100,12,17],[274,672,100,12,17],[34,740,100,12,17],[154,740,100,12,17],[274,740,100,12,17]] },
-        preorder: { head: [20,440,27], button: [20,492,156,44,15], large: [292,380,170], small: [226,205,90], word: [12,700,366] }
+        hero: { visual: [285,590,200], word: [16,530,358], price: [20,570,22], copy: [20,610,350,15,22], button: [20,722,156,44,16] },
+        concept: { preview: [225,372,300], copy: [20,410,350,14,21], word: [12,790,366] },
+        exploded: { copy: [20,452,350,14,21], button: [20,560,156,44,15], label: [20,642,15], chart: [250,428,196,84], specs: [[34,672,100,12,17],[154,672,100,12,17],[274,672,100,12,17],[34,740,100,12,17],[154,740,100,12,17],[274,740,100,12,17]] },
+        preorder: { head: [20,440,27], button: [20,492,156,44,15], model: [292,380,170,210], word: [12,700,366] }
       };
       let W = innerWidth, H = innerHeight, X = 1, Y = 1, S = 1, isPort = false;
       let pos = 0, idx = 0, startAt = 0, inputEnabled = false;
       let animFrame = 0, lastStep = -Infinity, pendingDir = 0, pendingTimer = 0;
       let lastEvt = 0, history = [], armed = true, touchY = null, touchUsed = false;
       const words = {};
-      const heroLamps = Array.from(document.querySelectorAll("[data-hero-lamp]"));
-      const allCords = Array.from(document.querySelectorAll("[data-fade-cord]"));
-
-      function resizeUrl(key) {
-        return "https://images.higgs.ai/?default=1&output=webp&url=" + encodeURIComponent(assets[key]) + "&w=2048&q=85";
-      }
       function setRect(el, x, y, width, height) {
         el.style.left = (x * X) + "px";
         el.style.top = (y * Y) + "px";
@@ -471,39 +430,13 @@
         el.style.paddingRight = Math.max(14, 18 * S) + "px";
         el.querySelector("svg").style.width = Math.max(13, 16 * S) + "px";
       }
-      function setLamp(el, key, rect, blur) {
-        const crop = crops[key];
+      function setVisual(el, rect, aspect) {
         const width = rect[2] * S;
-        const scale = width / crop.w;
-        const height = crop.h * scale;
-        const left = rect[0] * X - width / 2;
-        const top = rect[1] * Y - height;
-        el.style.left = left + "px";
-        el.style.top = top + "px";
+        const height = rect[3] != null ? rect[3] * S : width / aspect;
+        el.style.left = (rect[0] * X - width / 2) + "px";
+        el.style.top = (rect[1] * Y - height) + "px";
         el.style.width = width + "px";
         el.style.height = height + "px";
-        el.style.setProperty("--lamp-image", 'url("' + resizeUrl(crop.image) + '")');
-        el.style.setProperty("--lamp-size", (crop.naturalW * scale) + "px auto");
-        el.style.setProperty("--lamp-position", (-crop.x * scale) + "px " + (-crop.y * scale) + "px");
-        el.style.filter = blur ? "blur(" + (blur * S) + "px)" : "none";
-        if (el.hasAttribute("data-fade-cord")) {
-          el.style.setProperty("--ft", (3000 - top + 58 * Y) + "px");
-        }
-      }
-      function setLineArt(el, rect) {
-        const width = rect[2] * S;
-        const height = width * 300 / 306;
-        const left = rect[0] * X - width / 2;
-        const top = rect[1] * Y - height * 282 / 300;
-        el.style.left = left + "px";
-        el.style.top = top + "px";
-        el.style.width = width + "px";
-        el.style.height = height + "px";
-        el.querySelector("svg > g").setAttribute("stroke-width", String(1.6 * 306 / width));
-        el.style.setProperty("--cord-width", (6 * width / 306) + "px");
-        if (el.hasAttribute("data-fade-cord")) {
-          el.style.setProperty("--ft", (3000 - top + 58 * Y) + "px");
-        }
       }
       function setupGiant(el, rect, force) {
         const word = el.dataset.word;
@@ -526,7 +459,7 @@
         const count = Math.ceil(width / sw) + 1;
         const previous = words[word];
         if (!force && previous && previous.stripW === sw && previous.count === count && previous.width === width) return;
-        const oldState = previous ? previous.state : (word === "ovra" ? "in" : "down");
+        const oldState = previous ? previous.state : (word === "gym in sync" ? "in" : "down");
         el.querySelectorAll(".word-strip").forEach(node => node.remove());
         let seed = word.length * 7 + word.charCodeAt(0);
         const randoms = [];
@@ -580,10 +513,10 @@
           const nav = chrome.querySelector(".nav");
           const soc = chrome.querySelector(".soc");
           logo.style.left = (isPort ? 20 : 60) * X + "px";
-          logo.style.top = (isPort ? 22 : 36) * Y + "px";
-          logo.style.width = (isPort ? 20 : 24) * S + "px";
-          logo.style.height = (isPort ? 18.3 : 22) * S + "px";
-          nav.style.left = (isPort ? 64 : 144) * X + "px";
+          logo.style.top = (isPort ? 22 : 35) * Y + "px";
+          logo.style.width = (isPort ? 64 : 82) * S + "px";
+          logo.style.height = (isPort ? 21 : 27) * S + "px";
+          nav.style.left = (isPort ? 102 : 158) * X + "px";
           nav.style.top = (isPort ? 14 : 27) * Y + "px";
           nav.style.fontSize = Math.max(12, (isPort ? 13 : 17) * S) + "px";
           nav.style.gap = (isPort ? 18 : 38) * S + "px";
@@ -595,21 +528,10 @@
             icon.style.height = Math.max(16, 20 * S) + "px";
           });
         });
-        document.querySelectorAll(".lamp").forEach(el => {
-          const key = el.dataset.crop;
-          let rect, blur = 0;
-          if (el.closest("#s0")) {
-            const map = { q3: d.hero.cream, q1: d.hero.coral, q2: d.hero.cocoa, q0: d.hero.apricot };
-            rect = map[key];
-          } else if (el.closest("#s1")) {
-            if (key === "b") rect = d.concept.lamp;
-            else if (key === "q3") { rect = d.concept.cream; blur = d.concept.cream[3]; }
-            else { rect = d.concept.cocoa; blur = d.concept.cocoa[3]; }
-          } else {
-            rect = d.exploded.lamp;
-          }
-          setLamp(el, key, rect, blur);
-        });
+        setVisual(document.querySelector(".hero-athlete"), d.hero.visual, athleteAspect);
+        setVisual(document.querySelector(".dashboard-demo"), d.concept.preview, previewAspect);
+        setVisual(document.querySelector(".dashboard-chart"), d.exploded.chart, previewAspect);
+        setVisual(document.querySelector(".closing-model"), d.preorder.model, 1);
         setRect(document.querySelector(".hero-word"), d.hero.word[0], d.hero.word[1], d.hero.word[2]);
         setRect(document.querySelector(".price"), d.hero.price[0], d.hero.price[1]);
         document.querySelector(".price").style.fontSize = (d.hero.price[2] * S) + "px";
@@ -630,22 +552,18 @@
         setRect(document.querySelector(".order-head"), d.preorder.head[0], d.preorder.head[1]);
         document.querySelector(".order-head").style.fontSize = Math.max(11, d.preorder.head[2] * S) + "px";
         setButton(document.querySelector(".preorder-button"), d.preorder.button);
-        setLineArt(document.querySelector(".line-large"), d.preorder.large);
-        setLineArt(document.querySelector(".line-small"), d.preorder.small);
         document.querySelectorAll(".giant").forEach(el => {
           const word = el.dataset.word;
-          setupGiant(el, d[word === "ovra" ? "hero" : word === "concept" ? "concept" : "preorder"].word, true);
-        });
-        allCords.forEach(el => {
-          const top = parseFloat(el.style.top) || 0;
-          el.style.setProperty("--ft", (3000 - top + 58 * Y) + "px");
+          const section = word === "gym in sync" ? "hero" : word === "platform" ? "concept" : "preorder";
+          setupGiant(el, d[section].word, true);
         });
         applyParallax();
       }
 
       function applyParallax() {
         const p0 = Math.max(0, Math.min(1, pos));
-        heroLamps.forEach(el => { el.style.translate = "0 " + (-.82 * p0 * H) + "px"; });
+        const visual = document.querySelector("[data-hero-visual]");
+        if (visual) visual.style.translate = "0 " + (-.82 * p0 * H) + "px";
       }
       function cubicInOut(t) {
         return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -690,13 +608,13 @@
       function transitionWords(source, target, dir) {
         const leaving = dir > 0 ? "up" : "down";
         const entering = dir > 0 ? "down" : "up";
-        if (source === 0) animateWord("ovra", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
-        if (source === 1) animateWord("concept", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
-        if (source === 3) animateWord("preorder", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
+        if (source === 0) animateWord("gym in sync", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
+        if (source === 1) animateWord("platform", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
+        if (source === 3) animateWord("members", leaving, 400, "cubic-bezier(.6,0,.8,.4)", "in");
         const arrivals = [];
-        if (target === 0) arrivals.push("ovra");
-        if (target === 1) arrivals.push("concept");
-        if (target === 3) arrivals.push("preorder");
+        if (target === 0) arrivals.push("gym in sync");
+        if (target === 1) arrivals.push("platform");
+        if (target === 3) arrivals.push("members");
         arrivals.forEach(word => {
           const record = words[word];
           if (!record) return;
@@ -707,8 +625,14 @@
       }
       function enterSection(target, dir) {
         if (dir > 0 && target === 1) {
-          const record = words.concept;
+          const record = words.platform;
           if (record) moveGiant(record.el, .1 * H, 0, 900, 2400);
+          const demo = document.querySelector(".dashboard-demo");
+          if (reduced) demo.style.opacity = "1";
+          else demo.animate(
+            [{ opacity: 0, transform: "translateY(" + (16 * S) + "px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { delay: 500, duration: 750, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+          );
         } else if (dir > 0 && target === 2) {
           const specs = Array.from(document.querySelectorAll(".spec"));
           if (!reduced) specs.forEach((el, i) => {
@@ -717,19 +641,31 @@
               { delay: 1000 + i * 100, duration: 420, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
             );
           });
+          const chart = document.querySelector(".dashboard-chart");
+          if (reduced) chart.style.opacity = "1";
+          else chart.animate(
+            [{ opacity: 0, transform: "translateY(" + (12 * S) + "px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { delay: 850, duration: 700, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+          );
         } else if (dir > 0 && target === 3) {
           const tick = document.getElementById("tick");
-          if (reduced) tick.textContent = "249";
+          const model = document.querySelector(".closing-model");
+          if (model && !model.src) model.src = model.dataset.modelSrc;
+          if (reduced) tick.textContent = "248";
           else {
             const began = performance.now() + 300;
             function count(now) {
               const t = Math.max(0, Math.min(1, (now - began) / 800));
               const eased = 1 - Math.pow(1 - t, 3);
-              tick.textContent = String(Math.round(268 - 19 * eased));
+              tick.textContent = String(Math.round(248 * eased));
               if (t < 1 && idx === 3) requestAnimationFrame(count);
             }
             requestAnimationFrame(count);
           }
+          if (model && !reduced) model.animate(
+            [{ opacity: .25, transform: "scale(.9) translateY(18px)" }, { opacity: 1, transform: "scale(1) translateY(0)" }],
+            { delay: 400, duration: 900, easing: "cubic-bezier(.2,.7,.3,1)", fill: "both" }
+          );
         }
       }
       function goTo(target) {
@@ -842,7 +778,7 @@
       }, { passive: false });
       stage.addEventListener("touchend", () => { touchY = null; touchUsed = false; }, { passive: true });
 
-      // Begin the measured entrance after the three requested faces are available.
+      // Begin the measured entrance after the embedded fonts are ready.
       async function start() {
         await Promise.all([
           document.fonts.load('800 100px "Inter Tight"'),
@@ -853,29 +789,25 @@
         startAt = performance.now();
         if (reduced) {
           document.documentElement.classList.add("reduced-motion", "ready");
-          words.ovra.state = "in";
-          words.concept.state = "down";
-          words.preorder.state = "down";
+          words["gym in sync"].state = "in";
+          words.platform.state = "down";
+          words.members.state = "down";
           Object.values(words).forEach(record => record.strips.forEach(item => setPieceState(item.piece, record.state)));
-          document.getElementById("tick").textContent = "249";
+          document.getElementById("tick").textContent = "248";
           inputEnabled = true;
           return;
         }
-        // Register delayed entrance animations before revealing the intro layer.
+        // Register the hero entrance before revealing the intro layer.
         const hero = document.querySelector(".hero");
         const chrome = hero.querySelector(".chrome");
         chrome.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1600, duration: 300, easing: "linear", fill: "backwards" });
         hero.querySelector(".outline-button").animate([{ opacity: 0 }, { opacity: 1 }], { delay: 1600, duration: 300, easing: "linear", fill: "backwards" });
-        const lamps = [
-          { el: hero.querySelector('[data-crop="q3"]'), delay: 2000 },
-          { el: hero.querySelector('[data-crop="q2"]'), delay: 2200 },
-          { el: hero.querySelector('[data-crop="q1"]'), delay: 2400 },
-          { el: hero.querySelector('[data-crop="q0"]'), delay: 2600 }
-        ];
-        lamps.forEach(item => {
-          const distance = parseFloat(item.el.style.top) + parseFloat(item.el.style.height) + 40;
-          item.el.animate([{ transform: "translateY(-" + distance + "px)" }, { transform: "translateY(0)" }], { delay: item.delay, duration: 850, easing: "cubic-bezier(.33,1,.68,1)", fill: "backwards" });
-        });
+        const athlete = hero.querySelector(".hero-athlete");
+        const dropDistance = parseFloat(athlete.style.top) + parseFloat(athlete.style.height) + 40;
+        athlete.animate(
+          [{ transform: "translateY(-" + dropDistance + "px)", opacity: 0 }, { transform: "translateY(0)", opacity: 1 }],
+          { delay: 2000, duration: 1050, easing: "cubic-bezier(.33,1,.68,1)", fill: "backwards" }
+        );
         hero.querySelector(".price").animate(
           [{ opacity: 0, transform: "translateY(" + (10 * S) + "px)" }, { opacity: 1, transform: "translateY(0)" }],
           { delay: 2200, duration: 400, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" }
@@ -886,7 +818,7 @@
         );
         document.documentElement.classList.add("ready");
         setTimeout(() => {
-          const record = words.ovra;
+          const record = words["gym in sync"];
           if (!record) return;
           record.el.style.transformOrigin = "0 " + (record.fontSize * 1.05) + "px";
           const cx = W / 2 - (parseFloat(record.el.style.left) + parseFloat(record.el.style.width) * .345 / 2);
@@ -896,7 +828,7 @@
           );
         }, 200);
         setTimeout(() => {
-          animateWord("ovra", "in", 0, "cubic-bezier(.22,.8,.3,1)", "down");
+          animateWord("gym in sync", "in", 0, "cubic-bezier(.22,.8,.3,1)", "down");
         }, 200);
         setTimeout(() => { inputEnabled = true; }, 3300);
         setTimeout(() => { document.documentElement.classList.add("ready"); inputEnabled = true; }, 6000);
@@ -906,7 +838,7 @@
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
           layout();
-          if (idx === 0 && words.ovra) words.ovra.el.style.transform = "none";
+          if (idx === 0 && words["gym in sync"]) words["gym in sync"].el.style.transform = "none";
         }, 80);
       }, { passive: true });
       start();
